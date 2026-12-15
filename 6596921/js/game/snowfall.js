@@ -1,0 +1,80 @@
+import { Vector2 } from "../common/vector.js";
+import { Particle } from "./particle.js";
+class Snowflake extends Particle {
+    constructor(x, y, size) {
+        super();
+        const MIN_SPEED_X = 0.20 * 2;
+        const MAX_SPEED_X = 1.25 * 2;
+        const MIN_SPEED_Y = 0.20 * 2;
+        const MAX_SPEED_Y = 1.5 * 2;
+        this.pos.x = x;
+        this.pos.y = y;
+        this.friction.x = 0.1;
+        this.friction.y = 0.1;
+        this.speedFactor = new Vector2(MIN_SPEED_X + Math.random() * (MAX_SPEED_X - MIN_SPEED_X), MIN_SPEED_Y + Math.random() * (MAX_SPEED_Y - MIN_SPEED_Y));
+        this.speedFactor.x *= (size / 8);
+        this.speedFactor.y *= (size / 8);
+        this.loop = true;
+        this.exist = true;
+        this.size = size;
+        this.speedAngle = Math.random() * Math.PI * 2;
+        this.radius = size;
+    }
+    updateLogic(event) {
+        const ANGLE_SPEED = 0.05;
+        this.speedAngle = (this.speedAngle + ANGLE_SPEED * event.step) % (Math.PI * 4);
+        this.target.x = Math.sin(this.speedAngle * 0.5) * this.speedFactor.x;
+        this.target.y = this.speedFactor.y * 0.5 * ((Math.sin(this.speedAngle) + 1.0));
+    }
+    drawBase(canvas, bmp, dx = 0, dy = 0) {
+        let px = Math.round(this.pos.x - this.size / 2) + dx;
+        let py = Math.round(this.pos.y - this.size / 2) + dy;
+        canvas.drawScaledBitmap(bmp, px, py, this.size, this.size);
+    }
+    draw(canvas, bmp) {
+        this.drawBase(canvas, bmp);
+        if (this.pos.x < 0)
+            this.drawBase(canvas, bmp, canvas.width);
+        else if (this.pos.x >= canvas.width)
+            this.drawBase(canvas, bmp, -canvas.width);
+        if (this.pos.y < 0)
+            this.drawBase(canvas, bmp, 0, canvas.height);
+        else if (this.pos.y >= canvas.height)
+            this.drawBase(canvas, bmp, 0, -canvas.height);
+    }
+}
+export class Snowfall {
+    constructor() {
+        this.snowflakes = new Array();
+        this.shuffle();
+    }
+    shuffle() {
+        const GRID_WIDTH = 160;
+        const GRID_HEIGHT = 120;
+        const MIN_SIZE = 4;
+        const MAX_SIZE = 16;
+        let dx;
+        let dy;
+        this.snowflakes = new Array();
+        for (let y = 0; y < 800.0 / GRID_HEIGHT; ++y) {
+            for (let x = 0; x < 720.0 / GRID_WIDTH; ++x) {
+                dx = x * GRID_WIDTH + (Math.random() * 2 - 1) * GRID_WIDTH / 2;
+                dy = y * GRID_HEIGHT + (Math.random() * 2 - 1) * GRID_WIDTH / 2;
+                this.snowflakes.push(new Snowflake(dx, dy, MIN_SIZE + Math.random() * (MAX_SIZE - MIN_SIZE)));
+            }
+        }
+    }
+    update(event) {
+        for (let s of this.snowflakes) {
+            s.update(event);
+        }
+    }
+    draw(canvas) {
+        let bmp = canvas.getBitmap("snowflake");
+        canvas.setColor(255, 255, 255, 0.50);
+        for (let s of this.snowflakes) {
+            s.draw(canvas, bmp);
+        }
+        canvas.setColor();
+    }
+}

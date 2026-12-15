@@ -1,0 +1,69 @@
+{
+    "bitmapPath" : "assets/bitmaps/",
+    "bitmaps" : [
+
+        {"name": "figure", "path": "figure.png"},
+        {"name": "bat", "path": "bat.png"},
+        {"name": "font", "path": "font.png"},
+        {"name": "fontBig", "path": "font_big.png"},
+        {"name": "fontYellow", "path": "font_yellow.png"},
+        {"name": "background", "path": "background.png"},
+        {"name": "snowflake", "path": "snowflake.png"},
+        {"name": "stars", "path": "stars.png"},
+        {"name": "logo", "path": "logo.png"},
+        {"name": "bed", "path": "bed.png"},
+        {"name": "audioStart", "path": "audio_start.png"},
+        {"name": "staticTiles", "path": "static_tiles.png"}
+    ],
+
+    "samplePath" : "assets/audio/",
+    "samples" : [
+
+        {"name": "boulder", "path": "boulder.wav"},
+        {"name": "choose", "path": "choose.wav"},
+        {"name": "climb", "path": "climb.wav"},
+        {"name": "die", "path": "die.wav"},
+        {"name": "pause", "path": "pause.wav"},
+        {"name": "rumble", "path": "rumble.wav"},
+        {"name": "select", "path": "select.wav"},
+        {"name": "toggle1", "path": "toggle1.wav"},
+        {"name": "toggle2", "path": "toggle2.wav"},
+        {"name": "boost", "path": "boost.wav"},
+        {"name": "key", "path": "key.wav"},
+        {"name": "puff", "path": "puff.wav"},
+
+        {"name": "theme", "path": "theme.ogg"},
+        {"name": "titletheme", "path": "titletheme.ogg"},
+        {"name": "victory", "path": "victory.ogg"}
+    ],
+
+    "tilemapPath" : "assets/levels/",
+    "tilemaps" : [
+
+        {"name": "1", "path": "1.tmx"},
+        {"name": "2", "path": "2.tmx"},
+        {"name": "3", "path": "3.tmx"},
+        {"name": "4", "path": "4.tmx"},
+        {"name": "5", "path": "5.tmx"},
+        {"name": "6", "path": "6.tmx"},
+        {"name": "7", "path": "7.tmx"},
+        {"name": "8", "path": "8.tmx"},
+        {"name": "9", "path": "9.tmx"},
+        {"name": "10", "path": "10.tmx"},
+        {"name": "11", "path": "11.tmx"},
+        {"name": "12", "path": "12.tmx"},
+        {"name": "13", "path": "13.tmx"},
+        {"name": "14", "path": "14.tmx"},
+        {"name": "15", "path": "15.tmx"},
+        {"name": "16", "path": "16.tmx"},
+        {"name": "17", "path": "17.tmx"},
+        {"name": "18", "path": "18.tmx"},
+        {"name": "19", "path": "19.tmx"},
+        {"name": "20", "path": "20.tmx"},
+        {"name": "21", "path": "21.tmx"},
+        {"name": "22", "path": "22.tmx"},
+        {"name": "23", "path": "23.tmx"},
+        {"name": "24", "path": "24.tmx"},
+        {"name": "25", "path": "25.tmx"}
+    ]
+}
